@@ -58,12 +58,16 @@ $wp_features_enabled = wp_verify_attribution();
     background: #1e293b;
     z-index: 1000;
     transform: translateX(-100%);
-    transition: transform 0.3s ease;
+    /* visibility keeps the closed sidebar out of tab order and away
+       from assistive tech; it transitions cleanly alongside transform */
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s ease;
     overflow-y: auto;
     box-shadow: 4px 0 20px rgba(0,0,0,0.15);
 }
 #sidebar.open {
     transform: translateX(0);
+    visibility: visible;
 }
 #sidebar.open + #sidebarToggle {
     left: 280px;
@@ -205,6 +209,7 @@ body.sidebar-always-open #sidebarToggle {
 }
 body.sidebar-always-open #sidebar {
     transform: translateX(0);
+    visibility: visible;
 }
 body.sidebar-always-open .sidebar-overlay {
     display: none !important;
@@ -233,7 +238,7 @@ body.sidebar-always-open .sidebar-overlay {
 <div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar();"></div>
 
 <!-- Sidebar Toggle Button -->
-<button id="sidebarToggle" onclick="toggleSidebar();" title="Open Menu">☰</button>
+<button id="sidebarToggle" onclick="toggleSidebar();" title="Open Menu" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">☰</button>
 
 <!-- Sidebar -->
 <nav id="sidebar">
@@ -515,6 +520,9 @@ function toggleSidebar() {
         sidebar.classList.add('open');
         overlay.classList.add('show');
     }
+
+    var toggle = document.getElementById('sidebarToggle');
+    if (toggle) toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
 }
 
 function toggleSubmenu(menuId) {

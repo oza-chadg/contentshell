@@ -71,7 +71,7 @@
 
     <form onsubmit="window.open('<?php echo $host ?>/learn/#/search?query=' + this.query.value, '_blank'); event.preventDefault();">
         <div>
-        <input <?php if (!$available) { echo 'disabled'; } ?> name="query">
+        <input <?php if (!$available) { echo 'disabled'; } ?> name="query" aria-label="Search Kolibri">
         <input <?php if (!$available) { echo 'disabled'; } ?> type="submit" value="Search">
         </div>
     </form>

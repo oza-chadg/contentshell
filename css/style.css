@@ -36,6 +36,12 @@ a:visited {
     color: #0e7490;
 }
 
+/* Links inside prose must not rely on color alone (WCAG 1.4.1) */
+.indexmodule p a,
+.fullpage a {
+    text-decoration: underline;
+}
+
 /* ==========================================================================
    Header / Banner
    ========================================================================== */
