@@ -130,7 +130,6 @@ a:visited {
     margin: 16px auto;
     padding: 0 16px;
     box-sizing: border-box;
-    overflow: hidden;
 }
 
 /* ==========================================================================
@@ -423,20 +422,32 @@ a:visited {
 
 @media (max-width: 768px) {
     #rachel {
+        width: auto;
         margin: 12px;
         border-radius: 8px;
     }
-    
+
     #rachel .rachel-banner {
+        max-width: 100%;
         border-radius: 8px;
     }
-    
+
+    /* below the breakpoint the banner spans the full header, so an
+       overlaid admin button would clip the artwork — flow it below */
+    #adminnav {
+        position: static;
+        text-align: right;
+        margin-top: 8px;
+    }
+
     #content {
+        width: auto;
         margin: 12px;
         padding: 0;
     }
-    
+
     .menubar {
+        width: auto;
         margin: 0 12px 12px 12px;
     }
     
