@@ -124,10 +124,8 @@
 
                 echo "
                     <p style='margin-left: 130px;'>
-                        Create an <a href=\"$host\"/user/#/Create_account'>account</a>
+                        Create an <a href=\"$host/user/#/create_account\">account</a>
                         or, <a href=\"$host\">login</a> and continue where you left off.
-                    <!-- You can <a href=\"$host\"/user/#/create_account'>create an account to track progress</a>. -->
-                    <!-- Later, you can <a href=\"$host\">login again and continue where you left off</a>. -->
                     </p>
                 ";
 
