@@ -1,0 +1,50 @@
+# Local/dev deployment of contentshell that mirrors the RACHEL device
+# topology so no upstream code needs modification:
+#   - contentshell on port 80 (HTTP_HOST has no port suffix, so module
+#     tiles build correct companion-service links like //host:9090)
+#   - Kolibri shares the web container's network namespace and listens
+#     on 9090, so the tiles' server-side checks against 127.0.0.1:9090
+#     work exactly as they do on a real device
+services:
+  web:
+    image: php:8.3-apache
+    ports:
+      - "80:80"      # contentshell
+      - "9090:9090"  # kolibri (its service shares this network namespace)
+    volumes:
+      - ./:/var/www/html
+      - ./docker/php-local.ini:/usr/local/etc/php/conf.d/local.ini:ro
+      - ./docker/apache-kiwix.conf:/etc/apache2/conf-enabled/kiwix.conf:ro
+      - ./docker/apache-dev-cache.conf:/etc/apache2/conf-enabled/dev-cache.conf:ro
+    command: ["bash", "/var/www/html/docker/first-run.sh"]
+
+  kolibri:
+    image: learningequality/kolibri:latest
+    network_mode: "service:web"
+    environment:
+      KOLIBRI_HTTP_PORT: "9090"
+    volumes:
+      - kolibri_data:/kolibri
+
+  # serves ZIM archives found inside content modules; reached via
+  # Apache's /kiwix proxy (no extra host port), matching the /kiwix
+  # path RACHEL's ZIM modules link to. After adding or removing a ZIM
+  # module: docker compose restart kiwix
+  kiwix:
+    image: ghcr.io/kiwix/kiwix-serve:latest
+    network_mode: "service:web"
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - >
+        Z=$$(find /data -name '*.zim' ! -name 'empty.zim');
+        if [ -n "$$Z" ]; then
+          exec kiwix-serve --port 8082 --urlRootLocation /kiwix $$Z;
+        else
+          echo "kiwix: no .zim files under modules/ yet; idling"; exec sleep infinity;
+        fi
+    volumes:
+      - ./modules:/data:ro
+
+volumes:
+  kolibri_data:

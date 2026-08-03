@@ -1,0 +1,10 @@
+.DS_Store
+admin/admin.sqlite
+admin/.docker-first-run-done
+.claude/
+
+# downloaded content modules — only the three bundled ones are tracked
+modules/*
+!modules/en-datapost
+!modules/en-kolibri-index
+!modules/en-moodle
